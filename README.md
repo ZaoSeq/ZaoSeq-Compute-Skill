@@ -1,5 +1,7 @@
 # ZaoSeq Compute Skill
 
+[![ZaoSeq Compute MCP server](https://glama.ai/mcp/servers/ZaoSeq/ZaoSeq-Compute-Skill/badges/score.svg)](https://glama.ai/mcp/servers/ZaoSeq/ZaoSeq-Compute-Skill) [![ZaoSeq Compute MCP connector](https://glama.ai/mcp/connectors/io.github.ZaoSeq/zaoseq-compute/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ZaoSeq/zaoseq-compute)
+
 Agent Skill and MCP server for [ZaoSeq Compute](https://compute.zaoseq.com/en/), pay-as-you-go GPU machines in Taiwan billed by the second. Claude Code, Codex, Claude Desktop, ChatGPT and other MCP clients can list GPUs, launch a machine with a spending cap and idle auto-delete, SSH in, open web UIs through SSH tunnels, check cost and time left, and delete the machine when done.
 
 - **Remote MCP server**: `https://console.zaoseq.com/api/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, or `Authorization: Bearer zsk_...`). Each OAuth connection has a daily spending cap set by the user; GPU tools appear only when the user also sets a GPU daily cap.
