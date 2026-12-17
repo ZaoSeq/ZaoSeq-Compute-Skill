@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ZaoSeq/zaoseq-compute",
+  "title": "ZaoSeq Compute",
+  "description": "Rent pay-as-you-go GPU machines in Taiwan with a spending cap: launch, check cost, delete.",
+  "version": "1.0.0",
+  "websiteUrl": "https://compute.zaoseq.com/en/",
+  "repository": {
+    "url": "https://github.com/ZaoSeq/ZaoSeq-Compute-Skill",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://console.zaoseq.com/api/mcp"
+    }
+  ]
+}

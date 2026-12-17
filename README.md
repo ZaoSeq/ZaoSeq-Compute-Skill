@@ -1,5 +1,26 @@
 # ZaoSeq Compute Skill
 
+Agent Skill and MCP server for [ZaoSeq Compute](https://compute.zaoseq.com/en/), pay-as-you-go GPU machines in Taiwan billed by the second. Claude Code, Codex, Claude Desktop, ChatGPT and other MCP clients can list GPUs, launch a machine with a spending cap and idle auto-delete, SSH in, open web UIs through SSH tunnels, check cost and time left, and delete the machine when done.
+
+- **Remote MCP server**: `https://console.zaoseq.com/api/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, or `Authorization: Bearer zsk_...`). Each OAuth connection has a daily spending cap set by the user; GPU tools appear only when the user also sets a GPU daily cap.
+- **Local MCP server**: [`mcp/zaoseq-mcp.mjs`](mcp/zaoseq-mcp.mjs) (stdio, one file, Node.js 18+, no dependencies; API key in `ZAOSEQ_API_KEY`). Adds SSH keys, cloud volumes, queued launches, rendering and AI video.
+- **Agent Skill**: the `zaoseq-compute` folder (`SKILL.md`, API reference and a dependency-free CLI).
+- **Safety**: every launch carries a spending cap; tools that charge money or erase data require `confirm: true`, sent only after the user agrees.
+
+```
+# remote (sign in with OAuth when prompted)
+claude mcp add --transport http zaoseq https://console.zaoseq.com/api/mcp
+
+# local
+claude mcp add zaoseq --scope user -e ZAOSEQ_API_KEY=zsk_... -- node /path/to/mcp/zaoseq-mcp.mjs
+```
+
+License: MIT.
+
+Prices: [compute.zaoseq.com/en/prices/](https://compute.zaoseq.com/en/prices/) · Guide: [compute.zaoseq.com/en/guide/](https://compute.zaoseq.com/en/guide/) · For LLMs: [llms.txt](https://compute.zaoseq.com/llms.txt)
+
+---
+
 讓 AI 代理（Claude Code、Claude Desktop、Codex 等）在 [ZaoSeq Compute](https://compute.zaoseq.com) 租用 GPU：開機、設定花費上限、SSH 操作、用通道開網頁工具、查花費與剩餘時間，用完刪除。
 
 ```
@@ -8,6 +29,8 @@ zaoseq-compute/
   reference/api.md    API v1 端點與欄位
   scripts/zaoseq.mjs  指令列工具（Node.js 18 以上，無相依套件）
 AGENTS.md             不支援 skill 的代理用的精簡版
+mcp/zaoseq-mcp.mjs    本機 MCP 伺服器（stdio）
+server.json           MCP Registry 登錄資料
 ```
 
 ## 事前準備
@@ -50,7 +73,7 @@ cp -r ZaoSeq-Compute-Skill/zaoseq-compute ~/.claude/skills/
 
 ## MCP 伺服器
 
-支援 MCP 的工具也可以改用 MCP 伺服器（https://compute.zaoseq.com/mcp/zaoseq-mcp.mjs，單一檔案、Node.js 18 以上、不需安裝套件），金鑰放在伺服器的環境變數：
+支援 MCP 的工具也可以改用 MCP 伺服器（本 repo 的 `mcp/zaoseq-mcp.mjs`，與 https://compute.zaoseq.com/mcp/zaoseq-mcp.mjs 相同，單一檔案、Node.js 18 以上、不需安裝套件），金鑰放在伺服器的環境變數：
 
 ```
 claude mcp add zaoseq --scope user -e ZAOSEQ_API_KEY=zsk_... -- node ~/zaoseq-mcp.mjs
@@ -77,4 +100,4 @@ ChatGPT（開發者模式）、claude.ai 與 Claude Desktop 可以直接連到�
 
 ## 更新指令列工具
 
-`scripts/zaoseq.mjs` 與 https://compute.zaoseq.com/cli/zaoseq.mjs 相同，網站更新後重新下載覆蓋即可。
+`scripts/zaoseq.mjs` 與 https://compute.zaoseq.com/cli/zaoseq.mjs、`mcp/zaoseq-mcp.mjs` 與 https://compute.zaoseq.com/mcp/zaoseq-mcp.mjs 相同，網站更新後重新下載覆蓋即可。
