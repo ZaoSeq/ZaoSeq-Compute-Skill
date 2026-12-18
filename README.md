@@ -1,5 +1,7 @@
 # ZaoSeq Compute Skill
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zaoseq-zaoseq-compute-skill-e23464fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zaoseq-zaoseq-compute-skill-e23464fd)
+
 [![ZaoSeq Compute MCP server](https://glama.ai/mcp/servers/ZaoSeq/ZaoSeq-Compute-Skill/badges/score.svg)](https://glama.ai/mcp/servers/ZaoSeq/ZaoSeq-Compute-Skill) [![ZaoSeq Compute MCP connector](https://glama.ai/mcp/connectors/io.github.ZaoSeq/zaoseq-compute/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ZaoSeq/zaoseq-compute)
 
 Agent Skill and MCP server for [ZaoSeq Compute](https://compute.zaoseq.com/en/), pay-as-you-go GPU machines in Taiwan billed by the second. Claude Code, Codex, Claude Desktop, ChatGPT and other MCP clients can list GPUs, launch a machine with a spending cap and idle auto-delete, SSH in, open web UIs through SSH tunnels, check cost and time left, and delete the machine when done.
